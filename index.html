@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171923"><title>Picho Party</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="brand">😂 <span>PICHO PARTY</span></div><div id="roomTag" class="tag hidden"></div></header>
+<main>
+<section id="home" class="panel">
+  <p class="eyebrow">EL JUEGO DE MEMES MULTIJUGADOR</p><h1>Que gane el<br><span>más gracioso.</span></h1>
+  <label>Tu nombre<input id="playerName" maxlength="20" placeholder="Ej. Nacho"></label>
+  <label>Rondas de la partida<input id="roundsHome" type="number" min="1" max="10" value="3"></label>
+  <div class="two">
+    <button id="createBtn" class="primary">Crear sala</button>
+    <div><label>Código de sala<input id="roomCode" maxlength="6" placeholder="ABC123"></label><button id="joinBtn">Unirme</button></div>
+  </div>
+  <p class="hint">Hasta 12 jugadores · Entrá desde el celular o la compu.</p>
+</section>
+
+<section id="lobby" class="panel hidden">
+  <p class="eyebrow">SALA DE ESPERA</p><h2>Compartí este código</h2>
+  <div class="codebox" id="codeDisplay">------</div>
+  <p class="hint">Tus amigos abren el mismo enlace e ingresan este código.</p>
+  <div class="settings hostOnly">
+    <label>Rondas<input id="rounds" type="number" min="1" max="10" value="3"></label>
+    <button id="applyRounds">Guardar cantidad de rondas</button>
+  </div>
+  <h3>Jugadores <span id="playerCount"></span></h3><ul id="players"></ul>
+  <div class="upload"><label class="filelabel">＋ Cargar mis fotos<input id="imageFiles" type="file" accept="image/*" multiple></label><span id="imageStatus">Fotos cargadas: 0</span></div>
+  <button id="startBtn" class="primary hostOnly">Empezar partida</button>
+  <p id="lobbyMsg" class="hint">Cada jugador debe cargar exactamente una foto por ronda. Las fotos se mezclarán y repartirán al azar.</p>
+</section>
+
+<section id="create" class="panel hidden">
+  <p class="eyebrow" id="roundLabel">RONDA 1</p><h2>Convertí esta imagen en un meme</h2>
+  <div class="editorWrap"><div id="memeCanvas" class="memeCanvas"><img id="assignedImage"><div id="textLayer"></div></div></div>
+  <div class="toolbar"><button id="addText">＋ Agregar texto</button><button id="removeText">Quitar seleccionado</button></div>
+  <div class="fieldrow"><label>Tamaño<input id="fontSize" type="range" min="12" max="64" value="30"></label><label>Color<select id="fontColor"><option value="#ffffff">Blanco</option><option value="#111111">Negro</option><option value="#ffe66d">Amarillo</option></select></label></div>
+  <button id="submitMeme" class="primary">Enviar meme</button><p id="createMsg" class="hint"></p>
+</section>
+
+<section id="waiting" class="panel hidden center"><div class="spinner"></div><h2 id="waitingTitle">Esperando al resto...</h2><p class="hint">La siguiente etapa comienza cuando todos hayan terminado.</p></section>
+
+<section id="voting" class="panel hidden">
+  <p class="eyebrow" id="voteProgress">MEME 1 DE 1</p><h2>Votá este meme</h2>
+  <div class="voteCard"><p><b id="voteAuthor"></b></p><img id="voteImage"><div id="voteCaption" class="memeCaption"></div></div>
+  <div id="voteControls" class="rating">
+    <button data-points="-300">Muy malo<br>-300</button><button data-points="-200">Malo<br>-200</button><button data-points="-100">Mediocre<br>-100</button><button data-points="0">Normal<br>0</button><button data-points="100">Bueno<br>+100</button><button data-points="200">Muy bueno<br>+200</button><button data-points="300">Excelente<br>+300</button>
+  </div><p id="authorNotice" class="hint hidden">Este es tu meme: no podés votarlo.</p><p id="voteMsg" class="hint"></p>
+</section>
+
+<section id="results" class="panel hidden">
+  <p class="eyebrow">RESULTADOS DE LA RONDA</p><h2>Así quedó la cosa</h2><div id="resultList"></div>
+  <h3>Clasificación</h3><ol id="scoreboard"></ol><button id="nextBtn" class="primary hostOnly">Siguiente ronda</button>
+</section>
+
+<section id="finished" class="panel hidden"><p class="eyebrow">PARTIDA TERMINADA</p><h1>Tenemos ganador 🏆</h1><ol id="finalBoard"></ol><button onclick="location.reload()" class="primary">Volver al inicio</button></section>
+<div id="toast" role="status"></div>
+</main>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
