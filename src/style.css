@@ -16,3 +16,24 @@
 .color-options button.active{outline:2px solid #6428c8;outline-offset:3px;border-color:white}
 @media(max-width:800px){.editor-workspace{grid-template-columns:1fr}.editor-controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.color-picker{grid-column:1/-1}.color-options{display:flex;flex-wrap:wrap}}
 @media(max-width:480px){.editor-controls{grid-template-columns:1fr}.color-picker{grid-column:auto}}
+
+
+/* Editor: foto grande, controles debajo y texto arrastrable */
+.edit-layout{display:block!important}
+.editor-card{width:100%;grid-row:auto}
+.editor-workspace{display:flex!important;flex-direction:column;gap:18px;align-items:stretch}
+.meme-canvas{width:100%;min-height:0;height:auto;display:block;overflow:hidden;container-type:inline-size}
+.meme-canvas img{display:block;width:100%;height:auto;max-height:min(76vh,780px);object-fit:contain;margin:0 auto}
+.meme-text-overlay{position:absolute;z-index:2;width:90%;transform:translate(-50%,-50%);display:flex;justify-content:center;align-items:center}
+.meme-text-overlay textarea{position:static!important;display:block;width:100%;min-height:40px;margin:0;text-align:center;font-weight:1000;line-height:1.12;resize:none;overflow:hidden;padding:5px 8px;background:rgba(0,0,0,.12)!important;border:2px dashed rgba(255,255,255,.85)!important;border-radius:8px;outline:2px solid rgba(0,0,0,.55);outline-offset:1px;caret-color:#fff}
+.meme-drag-handle{position:absolute;z-index:3;top:-31px;left:50%;transform:translateX(-50%);padding:5px 12px;border:1px solid #fff;border-radius:20px;background:#20142f;color:#fff;font-size:12px;font-weight:800;white-space:nowrap;cursor:grab;touch-action:none;box-shadow:0 2px 8px #0008}
+.meme-drag-handle:active{cursor:grabbing;background:#5b24b5}
+.editor-controls{display:grid!important;grid-template-columns:minmax(180px,1fr) minmax(240px,1.4fr);gap:18px;margin:0!important;padding:18px;background:#faf8fd;border:1px solid #e5dcef;border-radius:14px}
+.editor-controls label{font-size:13px!important;color:#49375d!important;font-weight:800}
+.editor-controls input{display:block;width:100%;margin-top:12px;accent-color:#6428c8}
+.color-picker>span{display:block;font-size:13px;color:#49375d;font-weight:800;margin-bottom:12px}
+.color-options{display:flex;flex-wrap:wrap;gap:12px}
+.color-options button{width:36px;height:36px;border-radius:50%;border:2px solid #fff;cursor:pointer;box-shadow:0 0 0 1px #6e607b,0 2px 5px #0003}
+.color-options button.active{outline:3px solid #6428c8;outline-offset:3px;transform:scale(1.08)}
+.progress-card,.chat-card{margin-top:18px}
+@media(max-width:700px){.meme-canvas img{max-height:68vh}.editor-controls{grid-template-columns:1fr}.color-options{gap:10px}}
