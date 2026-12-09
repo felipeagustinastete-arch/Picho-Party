@@ -45,6 +45,13 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
+      - name: Generate Android app icons
+        run: |
+          mkdir -p resources
+          npm install --no-save sharp
+          node -e "require('sharp')('picho-icon.svg').resize(1024, 1024).png().toFile('resources/icon.png')"
+          npx --yes @capacitor/assets generate --android
+
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
