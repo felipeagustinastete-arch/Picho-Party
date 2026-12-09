@@ -237,3 +237,5 @@ button:not(:disabled):active{transform:scale(.98)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+.settings-autosave{margin:0 0 14px;color:#a9e8b8;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px}
