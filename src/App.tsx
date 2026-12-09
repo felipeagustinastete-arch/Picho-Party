@@ -48,7 +48,80 @@ export default function App(){
  <section className="stage"><div className="stage-heading"><div><span className="eyebrow">{room.status==='lobby'?'ANTES DE EMPEZAR':`RONDA ${room.round_no} DE ${room.settings.rounds}`}</span><h1>{stages[room.status]||'Picho Party'}</h1></div><span className="stage-pill">{room.status.toUpperCase()}</span></div>
  {room.status==='lobby'&&<div className="stage-content"><div className="welcome-box"><PartyPopper size={34}/><h2>La sala está lista.</h2><p>Esperen a que estén todos. El anfitrión puede ajustar las reglas e iniciar la partida.</p></div>{isHost&&<div className="settings-box"><h3><Settings size={18}/> Configuración</h3><div className="settings-grid"><label>Rondas<input type="number" min="1" max="10" value={settings.rounds} onChange={e=>setSettings({...settings,rounds:+e.target.value})}/></label><label>Tiempo para editar (seg.)<input type="number" min="30" max="900" value={settings.edit_seconds} onChange={e=>setSettings({...settings,edit_seconds:+e.target.value})}/></label><label>Tiempo para votar (seg.)<input type="number" min="15" max="180" value={settings.vote_seconds} onChange={e=>setSettings({...settings,vote_seconds:+e.target.value})}/></label><label>Máximo de jugadores<input type="number" min="2" max="16" value={settings.max_players} onChange={e=>setSettings({...settings,max_players:+e.target.value})}/></label></div><button className="secondary" onClick={updateSettings}>Guardar reglas</button><button className="primary" disabled={players.length<2||busy} onClick={start}>Iniciar partida <PartyPopper size={17}/></button></div>}</div>}
  {room.status==='upload'&&<div className="stage-content"><div className="welcome-box"><ImagePlus size={34}/><h2>Subí tus fotografías</h2><p>Elegí exactamente {room.settings.rounds} fotos. Se repartirán al azar y nadie recibirá una foto propia.</p></div><label className="upload-zone"><ImagePlus size={30}/><b>Elegir fotos de la galería</b><small>Seleccionadas: {photos.length}/{room.settings.rounds}</small><input type="file" accept="image/*" multiple onChange={e=>setPhotos(Array.from(e.target.files||[]).slice(0,room.settings.rounds))}/></label><div className="photo-previews">{photos.map((f,i)=><img key={i} src={URL.createObjectURL(f)} alt={`Foto ${i+1}`}/>)}</div><button className="primary" disabled={photos.length!==room.settings.rounds||busy} onClick={uploadPhotos}>Subir {photos.length} fotos <Send size={16}/></button><p className="muted">La partida empieza cuando todos hayan completado la carga.</p></div>}
- {room.status==='editing'&&<div className="stage-content edit-layout"><div className="editor-card"><div className="editor-meta">{assigned?.photo_owner_name?`Foto de: ${assigned.photo_owner_name}`:'Tu fotografía asignada'}</div><div className="editor-workspace">{assigned?.image_url?<div className="meme-canvas"><img src={assigned.image_url} alt="Foto asignada"/><textarea value={caption} onChange={e=>setCaption(e.target.value)} placeholder="Escribí el texto de tu meme…" maxLength={220} style={{top:`${textY}%`,bottom:"auto",transform:"translateY(-50%)",height:`max(40px, ${Math.max(1,caption.split("\n").length)*5*textSize}cqw)`,fontSize:`clamp(14px, ${4.2*textSize}cqw, 72px)`,lineHeight:1.15,resize:"none",background:"transparent",border:"1px dashed #ffffffaa",color:textColor,WebkitTextStroke:"1px #000",textShadow:"1px 2px 2px #000"}}/></div>:<div className="waiting">Esperando la foto asignada…</div>}<div className="editor-controls"><label>Tamaño del texto <input type="range" min="0.6" max="1.8" step="0.1" value={textSize} onChange={e=>setTextSize(+e.target.value)}/></label><label>Posición vertical <input type="range" min="15" max="90" value={textY} onChange={e=>setTextY(+e.target.value)}/></label><div className="color-picker"><span>Color del texto</span><div className="color-options">{[{value:'#ffffff',name:'Blanco'},{value:'#ffd84d',name:'Amarillo'},{value:'#ff5b65',name:'Rojo'},{value:'#55d6ff',name:'Celeste'},{value:'#62df91',name:'Verde'},{value:'#222222',name:'Negro'}].map(c=><button type="button" key={c.value} title={c.name} aria-label={c.name} className={textColor===c.value?'active':''} style={{background:c.value}} onClick={()=>setTextColor(c.value)}/>)}</div></div></div></div><button className="primary full" disabled={!assigned||busy||mySubmitted} onClick={submitMeme}>{mySubmitted?'Meme entregado':'Entregar meme'} <Send size={16}/></button></div></div>}{room.status==='voting'&&<div className="stage-content vote-layout">{currentMeme?.skip?<div className="welcome-box"><Trophy size={34}/><h2>Este meme es tuyo</h2><p>La votación es anónima. Esperá a que los demás lo califiquen para pasar al siguiente.</p></div>:currentMeme?.waiting?<div className="welcome-box"><Trophy size={34}/><h2>Voto registrado</h2><p>Esperando a que todos califiquen este meme. El siguiente aparecerá automáticamente.</p></div>:currentMeme?<><div className="vote-card"><div className="vote-anon">MEME ANÓNIMO · {room.vote_index+1}</div><div className="vote-image"><img src={currentMeme.image_url} alt="Meme para votar"/></div><button className="download" onClick={()=>downloadMeme(currentMeme)}><Download size={17}/> Descargar meme</button></div><div className="vote-options"><h3>¿Cuántos puntos merece?</h3><div className="score-grid">{points.map((p,i)=><button key={p} className={vote===p?'selected':''} onClick={()=>setVote(p)}><b>{p>0?`+${p}`:p}</b><small>{labels[i]}</small></button>)}</div><button className="primary full" disabled={vote===null} onClick={castVote}>Confirmar voto</button></div></>:<div className="welcome-box"><Trophy size={34}/><h2>¡Votación completada!</h2><p>Esperando a que el anfitrión avance.</p>{isHost&&<button className="primary" onClick={advance}>Ver resultados</button>}</div>}</div>}
+ {room.status === 'editing' && (
+    <div className="stage-content edit-layout">
+      <div className="editor-card">
+        <div className="editor-meta">
+          {assigned?.photo_owner_name ? `Foto de: ${assigned.photo_owner_name}` : 'Tu fotografía asignada'}
+        </div>
+        <div className="editor-workspace">
+          {assigned?.image_url ? (
+            <div className="meme-canvas">
+              <img src={assigned.image_url} alt="Foto asignada" />
+              <textarea
+                value={caption}
+                onChange={e => setCaption(e.target.value)}
+                placeholder="Escribí el texto de tu meme…"
+                maxLength={220}
+                style={{
+                  top: `${textY}%`,
+                  bottom: 'auto',
+                  transform: 'translateY(-50%)',
+                  height: `max(40px, ${Math.max(1, caption.split('\n').length) * 5 * textSize}cqw)`,
+                  fontSize: `clamp(14px, ${4.2 * textSize}cqw, 72px)`,
+                  lineHeight: 1.15,
+                  resize: 'none',
+                  background: 'transparent',
+                  border: '1px dashed #ffffffaa',
+                  color: textColor,
+                  WebkitTextStroke: '1px #000',
+                  textShadow: '1px 2px 2px #000'
+                }}
+              />
+            </div>
+          ) : (
+            <div className="waiting">Esperando la foto asignada…</div>
+          )}
+          <div className="editor-controls">
+            <label>
+              Tamaño del texto
+              <input type="range" min="0.6" max="1.8" step="0.1" value={textSize} onChange={e => setTextSize(+e.target.value)} />
+            </label>
+            <label>
+              Posición vertical
+              <input type="range" min="15" max="90" value={textY} onChange={e => setTextY(+e.target.value)} />
+            </label>
+            <div className="color-picker">
+              <span>Color del texto</span>
+              <div className="color-options">
+                {[
+                  {value:'#ffffff',name:'Blanco'},
+                  {value:'#ffd84d',name:'Amarillo'},
+                  {value:'#ff5b65',name:'Rojo'},
+                  {value:'#55d6ff',name:'Celeste'},
+                  {value:'#62df91',name:'Verde'},
+                  {value:'#222222',name:'Negro'}
+                ].map(c => (
+                  <button
+                    type="button"
+                    key={c.value}
+                    title={c.name}
+                    aria-label={c.name}
+                    className={textColor === c.value ? 'active' : ''}
+                    style={{background:c.value}}
+                    onClick={() => setTextColor(c.value)}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+        <button className="primary full" disabled={!assigned || busy || mySubmitted} onClick={submitMeme}>
+          {mySubmitted ? 'Meme entregado' : 'Entregar meme'} <Send size={16} />
+        </button>
+      </div>
+    </div>
+  )}{room.status==='voting'&&<div className="stage-content vote-layout">{currentMeme?.skip?<div className="welcome-box"><Trophy size={34}/><h2>Este meme es tuyo</h2><p>La votación es anónima. Esperá a que los demás lo califiquen para pasar al siguiente.</p></div>:currentMeme?.waiting?<div className="welcome-box"><Trophy size={34}/><h2>Voto registrado</h2><p>Esperando a que todos califiquen este meme. El siguiente aparecerá automáticamente.</p></div>:currentMeme?<><div className="vote-card"><div className="vote-anon">MEME ANÓNIMO · {room.vote_index+1}</div><div className="vote-image"><img src={currentMeme.image_url} alt="Meme para votar"/></div><button className="download" onClick={()=>downloadMeme(currentMeme)}><Download size={17}/> Descargar meme</button></div><div className="vote-options"><h3>¿Cuántos puntos merece?</h3><div className="score-grid">{points.map((p,i)=><button key={p} className={vote===p?'selected':''} onClick={()=>setVote(p)}><b>{p>0?`+${p}`:p}</b><small>{labels[i]}</small></button>)}</div><button className="primary full" disabled={vote===null} onClick={castVote}>Confirmar voto</button></div></>:<div className="welcome-box"><Trophy size={34}/><h2>¡Votación completada!</h2><p>Esperando a que el anfitrión avance.</p>{isHost&&<button className="primary" onClick={advance}>Ver resultados</button>}</div>}</div>}
  {(room.status==='results'||room.status==='finished')&&<div className="stage-content"><div className="welcome-box"><Trophy size={38}/><h2>{room.status==='finished'?'¡Partida terminada!':'Resultados de la ronda'}</h2><p>Así va la clasificación de Picho Party.</p></div><div className="scoreboard">{scores.map((s,i)=><div className="score-row" key={s.player_id}><span className="rank">{i+1}</span><b>{s.player_name}</b><strong>{s.total_points} pts</strong></div>)}</div><button className="secondary" onClick={()=>setGallery(!gallery)}> {gallery?'Ocultar galería':'Ver galería de memes'}</button>{gallery&&<div className="gallery">{memes.map(m=><div><img src={m.image_url}/><b>{m.creator_name}</b><button onClick={()=>downloadMeme(m)}><Download size={14}/> Descargar</button></div>)}</div>}{isHost&&room.status!=='finished'&&<button className="primary" onClick={advance}>Siguiente ronda <PartyPopper size={16}/></button>}</div>}
  </section></main>:null}
  <footer>© 2026 Picho Party · Hecho para compartir risas.</footer></div>
