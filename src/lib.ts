@@ -41,5 +41,9 @@ export async function ensureSession() {
 }
 
 export function errorText(e: unknown) {
-  return e instanceof Error ? e.message : 'Ocurrió un error inesperado.';
+  if (e instanceof Error) return e.message;
+  if (e && typeof e === 'object' && 'message' in e && typeof (e as { message?: unknown }).message === 'string') {
+    return (e as { message: string }).message;
+  }
+  return typeof e === 'string' ? e : 'Ocurrió un error inesperado.';
 }
