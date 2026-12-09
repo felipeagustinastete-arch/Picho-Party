@@ -331,3 +331,11 @@ button:not(:disabled):active{transform:scale(.98)}
 .chat-send input{min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;padding:10px 8px}
 .chat-send button{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,#9b63ff,#6732c1);box-shadow:0 4px 12px #0004}
 @media(max-width:480px){.chat-card{padding:15px}.chat-list{height:210px;padding:11px 9px}.chat-message{max-width:90%}.chat-bubble{font-size:12px;padding:9px 11px}}
+
+
+/* Temporizador compartido de edición y votación */
+.stage-heading{flex-wrap:wrap;gap:12px}
+.timer-pill{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid #8c6b32;border-radius:10px;background:linear-gradient(120deg,#49351b,#30221a);color:#ffe34d;font:900 13px 'Space Grotesk';font-variant-numeric:tabular-nums;letter-spacing:.8px;white-space:nowrap;box-shadow:0 4px 16px #0003}
+.timer-dot{width:8px;height:8px;border-radius:50%;background:#ffe34d;box-shadow:0 0 10px #ffe34d;animation:pp-timer-pulse 1.2s ease-in-out infinite}
+@keyframes pp-timer-pulse{50%{opacity:.35;transform:scale(.8)}}
+@media(max-width:480px){.timer-pill{padding:8px 10px;font-size:11px}.stage-heading{align-items:flex-start}}
