@@ -1,0 +1,10 @@
+{
+  "name": "Picho Party",
+  "short_name": "Picho",
+  "description": "Creá memes y jugá con amigos.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#21103d",
+  "theme_color": "#6428b8",
+  "icons": [{"src":"/picho-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
