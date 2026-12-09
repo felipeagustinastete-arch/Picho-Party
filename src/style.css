@@ -290,3 +290,13 @@ button:not(:disabled):active{transform:scale(.98)}
 .stage-content{animation:pp-stage-in .28s ease-out both}
 .welcome-box,.vote-card,.vote-options,.score-row,.gallery>div{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
 .score-row:hover,.gallery>div:hover{transform:translateY(-2px);border-color:#7953a5}
+
+
+/* Clasificación: podio para los tres primeros y tabla para el resto */
+.scoreboard-heading{padding:5px 4px 12px;color:#c5a5ff;font-size:10px;font-weight:900;letter-spacing:1.2px}
+.scoreboard .score-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:12px}
+.scoreboard .score-row b{min-width:0;overflow-wrap:anywhere}
+.podium-place.place-1{order:2;transform:translateY(-8px)}
+.podium-place.place-2{order:1}
+.podium-place.place-3{order:3}
+@media(max-width:480px){.podium-place.place-1{transform:translateY(-4px)}.scoreboard .score-row{gap:8px;padding:11px 2px}.scoreboard-heading{font-size:9px}}
