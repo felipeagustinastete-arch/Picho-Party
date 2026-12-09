@@ -284,3 +284,9 @@ button:not(:disabled):active{transform:scale(.98)}
 .podium-place.place-2{min-height:125px}
 .podium-place.place-3{min-height:110px}
 @media(max-width:480px){.stage-progress{padding:13px 8px 10px;gap:1px}.stage-step small{font-size:8px}.stage-step:before{left:calc(-50% + 14px);width:calc(100% - 28px)}.connection-banner{top:64px;font-size:10px}.podium{padding:13px}.podium-row{gap:6px}.podium-place{padding:12px 5px}.podium-place b{font-size:11px}}
+
+/* Transiciones suaves entre etapas y elementos interactivos */
+@keyframes pp-stage-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.stage-content{animation:pp-stage-in .28s ease-out both}
+.welcome-box,.vote-card,.vote-options,.score-row,.gallery>div{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.score-row:hover,.gallery>div:hover{transform:translateY(-2px);border-color:#7953a5}
