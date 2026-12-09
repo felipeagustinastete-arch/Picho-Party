@@ -120,6 +120,28 @@ export default function App(){
           {mySubmitted ? 'Meme entregado' : 'Entregar meme'} <Send size={16} />
         </button>
       </div>
+      <div className="progress-card">
+        <h3>Estado de la ronda</h3>
+        <p>{players.filter(p => (p as any).submitted).length} de {players.length} memes entregados</p>
+        {players.map(p => (
+          <div className="progress-row" key={p.id}>
+            <span>{p.name}</span>
+            <b>{(p as any).submitted ? 'Listo' : 'Editando'}</b>
+          </div>
+        ))}
+      </div>
+      {mySubmitted && (
+        <div className="chat-card">
+          <h3><MessageCircle size={18} /> Chat de la ronda</h3>
+          <div className="chat-list">
+            {chat.map(m => <p key={m.id}><b>{m.player_name}:</b> {m.body}</p>)}
+          </div>
+          <div className="chat-send">
+            <input value={chatText} onChange={e => setChatText(e.target.value)} placeholder="Escribí algo…" maxLength={500} />
+            <button onClick={sendChat}><Send size={16} /></button>
+          </div>
+        </div>
+      )}
     </div>
   )}{room.status==='voting'&&<div className="stage-content vote-layout">{currentMeme?.skip?<div className="welcome-box"><Trophy size={34}/><h2>Este meme es tuyo</h2><p>La votación es anónima. Esperá a que los demás lo califiquen para pasar al siguiente.</p></div>:currentMeme?.waiting?<div className="welcome-box"><Trophy size={34}/><h2>Voto registrado</h2><p>Esperando a que todos califiquen este meme. El siguiente aparecerá automáticamente.</p></div>:currentMeme?<><div className="vote-card"><div className="vote-anon">MEME ANÓNIMO · {room.vote_index+1}</div><div className="vote-image"><img src={currentMeme.image_url} alt="Meme para votar"/></div><button className="download" onClick={()=>downloadMeme(currentMeme)}><Download size={17}/> Descargar meme</button></div><div className="vote-options"><h3>¿Cuántos puntos merece?</h3><div className="score-grid">{points.map((p,i)=><button key={p} className={vote===p?'selected':''} onClick={()=>setVote(p)}><b>{p>0?`+${p}`:p}</b><small>{labels[i]}</small></button>)}</div><button className="primary full" disabled={vote===null} onClick={castVote}>Confirmar voto</button></div></>:<div className="welcome-box"><Trophy size={34}/><h2>¡Votación completada!</h2><p>Esperando a que el anfitrión avance.</p>{isHost&&<button className="primary" onClick={advance}>Ver resultados</button>}</div>}</div>}
  {(room.status==='results'||room.status==='finished')&&<div className="stage-content"><div className="welcome-box"><Trophy size={38}/><h2>{room.status==='finished'?'¡Partida terminada!':'Resultados de la ronda'}</h2><p>Así va la clasificación de Picho Party.</p></div><div className="scoreboard">{scores.map((s,i)=><div className="score-row" key={s.player_id}><span className="rank">{i+1}</span><b>{s.player_name}</b><strong>{s.total_points} pts</strong></div>)}</div><button className="secondary" onClick={()=>setGallery(!gallery)}> {gallery?'Ocultar galería':'Ver galería de memes'}</button>{gallery&&<div className="gallery">{memes.map(m=><div><img src={m.image_url}/><b>{m.creator_name}</b><button onClick={()=>downloadMeme(m)}><Download size={14}/> Descargar</button></div>)}</div>}{isHost&&room.status!=='finished'&&<button className="primary" onClick={advance}>Siguiente ronda <PartyPopper size={16}/></button>}</div>}
